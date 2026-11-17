@@ -45,6 +45,14 @@
 
 只输出当天真去过的那半天，没去的那天整块省略。周报会读这段数据，看哪些器械老是没做成（是被占还是自己没做）。
 
+## 部署到 Cloudflare Pages
+
+- 线上地址：**https://gym-plan-ski.pages.dev**
+- CF 项目名：`gym-plan`（纯静态，无构建，输出目录 `public`）
+- 本机直传：`wrangler pages deploy public --project-name=gym-plan --branch=main`
+
+> 部署后网址是公开可访问的（拿到链接就能看到课表和器械照片），仓库本身是私有的。
+
 ## 目录
 
 ```
