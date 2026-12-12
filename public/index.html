@@ -176,9 +176,9 @@ setInterval(function(){
   try{ if(_bjDateStr()!==TODAY){ location.reload(); } }catch(e){}
 }, 60000);
 const days=[...document.querySelectorAll(".day")].map(el=>{
- const k=el.dataset.day,isStretch=(k==="stretch"),open=isStretch?(isTrain&&inWin):(DAYMAP[k]===DOW&&inWin);/* 离线只影响提示徽标，不参与锁定判断 */
+ const k=el.dataset.day,isStretch=(k==="stretch"),open=isStretch?isTrain:(DAYMAP[k]===DOW&&inWin);/* v16：拉伸区只看「今天是不是健身日」，不受 9:00 起记录窗口限制（用户 2026-12-09 报「健身日拉伸区也锁着」，根因在此）；离线只影响提示徽标，不参与锁定判断 */
  el.classList.toggle("locked",!open);
- el.dataset.open=open?"1":"0";el.querySelector(".dhead .sub").textContent=isStretch?(open?"训练后做全套":"🔒 非训练日"):(open?(recall?"回家补记中":"今天可记录"):"🔒 今天锁定");
+ el.dataset.open=open?"1":"0";el.querySelector(".dhead .sub").textContent=isStretch?(open?"今天随时可勾":"🔒 非训练日"):(open?(recall?"回家补记中":"今天可记录"):"🔒 今天锁定");
  const groups=[...el.querySelectorAll(".group")].map(g=>({el:g,gname:g.dataset.gname,cards:[...g.querySelectorAll(".xcard")]}));
  const cards=groups.flatMap(g=>g.cards);cards.forEach((c,i)=>c.dataset.i=i);
  return {el,key:k,open,groups,cards,st:open?load(k):{}};});
