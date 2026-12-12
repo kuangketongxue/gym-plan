@@ -2,7 +2,7 @@
  * 策略：Cache-First（MDN 推荐）。页面所有图片已内嵌在 index.html，
  * 因此缓存下面 8 个文件即可在完全断网时完整打开并使用。
  */
-const CACHE = 'gym-plan-v16';
+const CACHE = 'gym-plan-v17';
 
 const ASSETS = [
   './',
