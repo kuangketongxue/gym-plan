@@ -1,22 +1,11 @@
 /* 健身课表 · 离线缓存 Service Worker
- * 策略：Cache-First（MDN 推荐）。页面所有图片已内嵌在 index.html，
- * 因此缓存下面 8 个文件即可在完全断网时完整打开并使用。
+ * 策略：Cache-First（MDN 推荐）。只预缓存页面本身（1 个请求，秒级完成）；图标与器械图按需加载后回填缓存。
+ * v17.9：原先预缓存 11 个文件在本机要 20 秒以上，离线能力迟迟不可用。
  */
-const CACHE = 'gym-plan-v176';
+const CACHE = 'gym-plan-v179';
 
 const ASSETS = [
-  './',
-  './index.html',
-  './logo.svg',
-  './favicon.ico',
-  './favicon-16.png',
-  './favicon-32.png',
-  './icon-96.png',
-  './icon-192.png',
-  './icon-512.png',
-  './apple-touch-icon.png',
-  './manifest.webmanifest'
-];
+  './index.html'];
 
 // 安装：预缓存全部资源；即使单个失败也不中断整体安装
 self.addEventListener('install', (event) => {
