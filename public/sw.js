@@ -2,7 +2,7 @@
  * 策略：Cache-First（MDN 推荐）。只预缓存页面本身（1 个请求，秒级完成）；图标与器械图按需加载后回填缓存。
  * v17.9：原先预缓存 11 个文件在本机要 20 秒以上，离线能力迟迟不可用。
  */
-const CACHE = 'gym-plan-v179';
+const CACHE = 'gym-plan-v192';
 
 const ASSETS = [
   './index.html'];
