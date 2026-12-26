@@ -118,7 +118,7 @@ h1 .thin{font-weight:300;color:#b9c2cb}
 </style></head><body>
 <div class="hero"><div class="hero-in">
 <div class="brandlogo" aria-label="健身课表 Logo" title="健身课表"><svg viewBox="0 0 64 64" width="44" height="44" role="img" aria-label="哑铃与对勾"><defs><linearGradient id="lg-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#182128"/><stop offset="1" stop-color="#0a0b0d"/></linearGradient><linearGradient id="lg-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#1f9c8b"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="url(#lg-b)" stroke="#5eead4" stroke-opacity=".45" stroke-width="1.5"/><rect x="25" y="29" width="14" height="6" rx="2" fill="#3bbfae"/><rect x="19" y="25" width="4" height="14" rx="1.5" fill="url(#lg-p)"/><rect x="41" y="25" width="4" height="14" rx="1.5" fill="url(#lg-p)"/><rect x="14" y="21" width="5.5" height="22" rx="2" fill="url(#lg-p)"/><rect x="44.5" y="21" width="5.5" height="22" rx="2" fill="url(#lg-p)"/><path d="M26 32 L30 36 L38 27" fill="none" stroke="#d9b779" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div class="kicker">Fixed Training Plan · v19.2 · 全动作库</div>
+<div class="kicker">Fixed Training Plan · v19.3 · 全动作库</div>
 <h1>周三上半身 <span class="thin">/</span> 周六下半身</h1>
 <div class="anchors">
 <span class="pill"><b>9:00</b>到店换衣</span><span class="pill"><b>11:35</b>拉伸</span>
@@ -137,8 +137,9 @@ h1 .thin{font-weight:300;color:#b9c2cb}
 const PHOTOS={"l13":"./img/l13.webp","l09":"./img/l09.webp","l11":"./img/l11.webp","l12":"./img/l12.webp","u01":"./img/u01.webp","u02":"./img/u02.webp","u03":"./img/u03.webp","u04":"./img/u04.webp","u05":"./img/u05.webp","u06":"./img/u06.webp","u07":"./img/u07.webp","u08":"./img/u08.webp","u09":"./img/u09.webp","u10":"./img/u10.webp","u11":"./img/u11.webp","u13":"./img/u13.webp","u14":"./img/u14.webp","u15":"./img/u15.webp","u16":"./img/u16.webp","u17":"./img/u17.webp","u18":"./img/u18.webp","u19":"./img/u19.webp","u20":"./img/u20.webp","l01":"./img/l01.webp","l02":"./img/l02.webp","l03":"./img/l03.webp","l04":"./img/l04.webp","l05":"./img/l05.webp","l06":"./img/l06.webp","l07":"./img/l07.webp","l08":"./img/l08.webp","l10":"./img/l10.webp","s01":"./img/s01.webp","s02":"./img/s02.webp","s03":"./img/s03.webp","s04":"./img/s04.webp","s05":"./img/s05.webp","s06":"./img/s06.webp","s07":"./img/s07.webp","s08":"./img/s08.webp","s09":"./img/s09.webp","s10":"./img/s10.webp","s11":"./img/s11.webp","s12":"./img/s12.webp","s13":"./img/s13.webp","s14":"./img/s14.webp","s15":"./img/s15.webp","s16":"./img/s16.webp","s17":"./img/s17.webp","s18":"./img/s18.webp","s19":"./img/s19.webp","s20":"./img/s20.webp","s21":"./img/s21.webp","s22":"./img/s22.webp"};
 const DAYCN={wed:"周三",sat:"周六"},DAYCN2={wed:"上半身",sat:"下半身"},DAYMAP={wed:3,sat:6};
 /* v19 一次性日期覆盖：DATE_OVERRIDE["YYYY-MM-DD"]="wed" 表示该天改练上半身、"sat" 表示该天改练下半身。
-   2026-12-26 用户定：今天（周六）改练上半身。过期后删掉该条即恢复固定课表（周三上半身/周六下半身）。 */
-const DATE_OVERRIDE={"2026-12-26":"wed"};
+   留空 = 完全按固定课表（周三上半身 / 周六下半身）。2026-12-26 那条「周六改练上半身」已用完，
+   用户 2026-12-26 16:30 定：恢复固定课表。以后要临时换课，往这个对象里加一条即可，用完删掉。 */
+const DATE_OVERRIDE={};
 const WIN_START=9*60,WIN_END=23*60+59;
 document.querySelectorAll("img[data-n]").forEach(im=>{if(PHOTOS[im.dataset.n])im.src=PHOTOS[im.dataset.n];});
 /* 北京时间(UTC+8)为唯一时间基准：不受浏览器本地时区影响，日期随当天自动变化 */
