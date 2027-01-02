@@ -6,7 +6,7 @@
  *         秒级激活；激活后在后台低并发（3）把 55 张图预热进缓存，不阻塞首屏。
  *   续跑：已缓存的跳过；SW 被回收后，下次打开页面时页面会 postMessage('WARM') 接着补。
  */
-const CACHE = 'gym-plan-v194';
+const CACHE = 'gym-plan-v195';
 
 // 安装阶段只预缓存页面骨架（1 个请求，秒级完成）
 const CORE = [
@@ -35,11 +35,11 @@ const IMAGES = [
 
 const WARM_CONCURRENCY = 3;
 
-// 离线且未命中缓存时，给图片一个中性占位（避免破图图标）；导航请求才回退首页
-const PLACEHOLDER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#12161c"/>' +
-  '<text x="160" y="104" fill="#5b6673" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">离线图片缓存中</text></svg>'
-);
+// 离线且未命中缓存时，给图片一张中性占位（避免破图）；导航请求才回退首页
+const PLACEHOLDER_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200">' +
+  '<rect width="320" height="200" fill="#12161c"/>' +
+  '<text x="160" y="104" fill="#5b6673" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">图片缓存中</text></svg>';
 
 const abs = (u) => new URL(u, self.location.href).href;
 
@@ -118,7 +118,7 @@ self.addEventListener('fetch', (event) => {
         }
         // 图片还没预热完时给占位，避免破图
         if (req.destination === 'image') {
-          return new Response(PLACEHOLDER, { status: 200, headers: { 'Content-Type': 'image/svg+xml' } });
+          return new Response(PLACEHOLDER_SVG, { status: 200, headers: { 'Content-Type': 'image/svg+xml' } });
         }
         return new Response('', { status: 408 });
       });
